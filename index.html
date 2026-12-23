@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#120a1c">
+
+<title>Happy Birthday, Mattew!</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Signika:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #100818;
+    color: #f3e8ff;
+    font-family: 'Signika', sans-serif;
+    text-align: center;
+    transition: background 2.5s ease, color 1.5s ease;
+}
+
+body.lights-on {
+    background: radial-gradient(circle at top, #3d2159 0%, #231138 55%, #160a24 100%);
+    color: #f5e6ff;
+}
+
+/* LOADING */
+.loading {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    background: #100818;
+    transition: opacity 0.6s;
+}
+
+.loading::after {
+    content: "";
+    width: 38px;
+    height: 38px;
+    border: 4px solid #ffffff30;
+    border-top-color: #c084fc;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.loading.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* MAIN CONTAINER */
+.container {
+    display: none;
+    width: 100%;
+    max-width: 920px;
+    margin: auto;
+    padding: 18px 15px 140px;
+}
+
+.container.visible {
+    display: block;
+}
+
+/* PURPLE FILAMENT LIGHT BULBS */
+.lights {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    max-width: 780px;
+    margin: 0 auto 22px;
+    position: relative;
+}
+
+.lights::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 2%;
+    right: 2%;
+    height: 2px;
+    background: #2b1d38;
+    z-index: 0;
+}
+
+.bulb-holder {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bulb-base {
+    width: 16px;
+    height: 12px;
+    background: repeating-linear-gradient(
+        180deg,
+        #3a3245,
+        #3a3245 2px,
+        #1e1924 2px,
+        #1e1924 4px
+    );
+    border-radius: 2px 2px 4px 4px;
+}
+
+.bulb {
+    position: relative;
+    width: 34px;
+    height: 44px;
+    margin-top: -1px;
+    border-radius: 42% 42% 50% 50%;
+    background: radial-gradient(circle at 35% 30%, #3a2a4d 0%, #1d1429 85%);
+    border: 1.5px solid #594173;
+    transition: all 0.6s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.filament {
+    width: 12px;
+    height: 18px;
+    border-left: 2px solid #4d3a63;
+    border-right: 2px solid #4d3a63;
+    border-top: 2px solid transparent;
+    border-radius: 4px;
+    transform: translateY(-2px);
+    transition: all 0.6s ease;
+}
+
+.lights-on .bulb {
+    background: radial-gradient(circle at 50% 42%, #e879f9 0%, #9333ea 45%, #581c87 90%);
+    border-color: #d8b4fe;
+    box-shadow:
+        0 0 18px #a855f7,
+        0 0 42px #9333ea,
+        0 10px 65px rgba(168, 85, 247, 0.55);
+    animation: bulbGlow 1.8s infinite alternate;
+}
+
+.lights-on .filament {
+    border-left-color: #ffffff;
+    border-right-color: #ffffff;
+    box-shadow: 0 0 8px #f5d0fe, inset 0 0 6px #f5d0fe;
+}
+
+@keyframes bulbGlow {
+    from { filter: brightness(0.92); }
+    to { filter: brightness(1.18); }
+}
+
+/* BALLOONS */
+.balloons {
+    position: fixed;
+    bottom: -240px;
+    width: 68px;
+    height: 86px;
+    border-radius: 50% 50% 46% 46%;
+    z-index: 15;
+    opacity: 0.95;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow:
+        inset -10px -12px 18px rgba(0, 0, 0, 0.45),
+        inset 10px 10px 16px rgba(255, 255, 255, 0.16);
+}
+
+.balloons::before {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    width: 10px;
+    height: 8px;
+    background: inherit;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.balloons::after {
+    content: "";
+    position: absolute;
+    top: 88px;
+    width: 14px;
+    height: 75px;
+    background: transparent;
+    border-left: 2px solid #9d8ab8;
+    border-radius: 50%;
+    transform: rotate(-4deg);
+}
+
+.balloons h2 {
+    margin: 0;
+    font-size: 28px;
+    color: #f8f2ff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+#b1 { background: #362940; }
+#b2 { background: #4a3b57; }
+#b3 { background: #6b5882; }
+#b4 { background: #967eb5; }
+#b5 { background: #5a4670; }
+#b6 { background: #7f669e; }
+#b7 { background: #3d2d4a; }
+
+.fly {
+    animation: fly 9.5s linear forwards, sway 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes fly {
+    from { bottom: -240px; }
+    to { bottom: 120vh; }
+}
+
+@keyframes sway {
+    from { transform: translateX(-12px) rotate(-7deg); }
+    to { transform: translateX(12px) rotate(7deg); }
+}
+
+/* BANNER */
+.banner-wrap {
+    min-height: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.bannar {
+    max-width: 100%;
+    max-height: 150px;
+    object-fit: contain;
+    opacity: 0;
+    transform: translateY(-150px);
+}
+
+.bannar.show {
+    animation: bannerCome 2s forwards;
+}
+
+@keyframes bannerCome {
+    0% { opacity: 0; transform: translateY(-150px); }
+    60% { opacity: 1; transform: translateY(12px) rotate(4deg); }
+    100% { opacity: 1; transform: translateY(0) rotate(0); }
+}
+
+.banner-text {
+    display: none;
+    font-size: clamp(30px, 7vw, 54px);
+    font-weight: 700;
+    color: #e9d5ff;
+    text-shadow: 0 0 18px #9333ea, 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+.banner-text.show {
+    display: block;
+    animation: pop 1s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* STAGE: CHARACTERS STANDING BEHIND THE CAKE */
+.cake-stage {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    height: 310px;
+    margin: 25px auto 15px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.characters-behind {
+    position: absolute;
+    bottom: 72px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 55px;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.characters-behind.show {
+    opacity: 1;
+}
+
+.character {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: gentleBob 2.6s ease-in-out infinite alternate;
+}
+
+.character.paris-char {
+    animation-delay: 0.4s;
+}
+
+@keyframes gentleBob {
+    from { transform: translateY(0); }
+    to { transform: translateY(-6px); }
+}
+
+.character canvas {
+    width: 132px;
+    height: 132px;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+}
+
+.name-tag {
+    margin-bottom: 4px;
+    padding: 3px 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    font-weight: bold;
+    color: #ffb3da;
+    background: rgba(30, 15, 45, 0.9);
+    border: 1px solid #d8b4fe;
+    border-radius: 4px;
+}
+
+/* CAKE */
+.cake-cover {
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    transform: scale(0.6) translateY(25px);
+    transition: all 1.2s ease;
+}
+
+.cake-cover.show {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+.cake-plate {
+    width: 280px;
+    height: 22px;
+    background: radial-gradient(ellipse at center, #f3e8ff 0%, #c4b5d6 70%, #8f7ba8 100%);
+    border-radius: 50%;
+    margin: -10px auto 0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+}
+
+.cake {
+    position: relative;
+    width: 240px;
+    height: 145px;
+    margin: auto;
+}
+
+.bizcocho {
+    position: absolute;
+    bottom: 0;
+    width: 240px;
+    height: 92px;
+    border-radius: 16px 16px 26px 26px;
+    background:
+        radial-gradient(circle at 25% 55%, rgba(25, 5, 38, 0.55) 0 10px, transparent 11px),
+        radial-gradient(circle at 50% 62%, rgba(25, 5, 38, 0.5) 0 12px, transparent 13px),
+        radial-gradient(circle at 75% 55%, rgba(25, 5, 38, 0.55) 0 10px, transparent 11px),
+        linear-gradient(180deg, #4b1d52 0%, #2d0f36 55%, #1d0824 100%);
+    box-shadow:
+        inset 0 -8px 18px rgba(0, 0, 0, 0.5),
+        inset 0 6px 12px rgba(216, 180, 254, 0.15);
+    overflow: hidden;
+}
+
+.swirls {
+    position: absolute;
+    inset: 18px 8px 10px;
+    background:
+        radial-gradient(circle at 18% 50%, transparent 10px, #1d0626 11px, #1d0626 13px, transparent 14px),
+        radial-gradient(circle at 42% 55%, transparent 12px, #1d0626 13px, #1d0626 15px, transparent 16px),
+        radial-gradient(circle at 66% 50%, transparent 11px, #1d0626 12px, #1d0626 14px, transparent 15px),
+        radial-gradient(circle at 86% 55%, transparent 9px, #1d0626 10px, #1d0626 12px, transparent 13px);
+    opacity: 0.7;
+}
+
+.cobertura {
+    position: absolute;
+    bottom: 72px;
+    left: -4px;
+    width: 248px;
+    height: 44px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 45% 40%, #7c3b6e 0%, #582052 60%, #3a1238 100%);
+    border: 2px solid #421242;
+    box-shadow:
+        inset 0 2px 6px rgba(245, 208, 254, 0.35),
+        0 4px 10px rgba(0, 0, 0, 0.4);
+    z-index: 2;
+}
+
+.scallops {
+    position: absolute;
+    bottom: 66px;
+    left: -2px;
+    width: 244px;
+    height: 16px;
+    background: radial-gradient(circle at 10px 8px, #3b0d42 0 9px, transparent 10px);
+    background-size: 20px 16px;
+    z-index: 3;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45));
+}
+
+.velas {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+    z-index: 4;
+}
+
+.velas span {
+    width: 7px;
+    height: 56px;
+    background: repeating-linear-gradient(
+        -35deg,
+        #d6a28c,
+        #d6a28c 3px,
+        #6e4334 3px,
+        #6e4334 6px
+    );
+    border-radius: 2px;
+    position: relative;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.velas span:nth-child(2),
+.velas span:nth-child(6) {
+    height: 62px;
+    transform: translateY(-4px);
+}
+
+.velas span:nth-child(4) {
+    height: 65px;
+    transform: translateY(-6px);
+}
+
+.fuego {
+    display: none;
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 18px;
+    background: radial-gradient(circle at 50% 70%, #ffffff 0%, #ffe066 40%, #ff8c00 85%);
+    border-radius: 50% 50% 35% 35%;
+    box-shadow:
+        0 0 10px #ffb703,
+        0 0 22px #ff7b00;
+    animation: flame 0.45s infinite alternate;
+}
+
+.candles-on .fuego {
+    display: block;
+}
+
+@keyframes flame {
+    from { transform: translateX(-50%) scale(0.88) rotate(-4deg); }
+    to { transform: translateX(-50%) scale(1.1) rotate(4deg); }
+}
+
+/* BIRTHDAY MESSAGE */
+.message {
+    max-width: 700px;
+    margin: 40px auto 20px;
+    padding: 15px 20px;
+    display: none;
+}
+
+.message.show {
+    display: block;
+}
+
+.message p {
+    display: none;
+    margin: 18px 0;
+    font-size: clamp(17px, 3.8vw, 22px);
+    line-height: 1.5;
+    font-weight: 600;
+    color: #f3e8ff;
+    text-shadow: 0 0 12px rgba(168, 85, 247, 0.7);
+    animation: fadeUp 0.8s forwards;
+}
+
+.message p.visible {
+    display: block;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* CONTROLS (ONE BUTTON AT A TIME) */
+.navbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 14px;
+    background: rgba(18, 9, 28, 0.92);
+    border-top: 1px solid rgba(192, 132, 252, 0.25);
+    z-index: 100;
+    backdrop-filter: blur(8px);
+}
+
+.navbar.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+}
+
+.controls {
+    max-width: 860px;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+}
+
+button {
+    display: none;
+    border: 1px solid #a855f7;
+    border-radius: 10px;
+    padding: 12px 24px;
+    background: #6b21a8;
+    color: #faf5ff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    box-shadow: 0 0 16px rgba(168, 85, 247, 0.45);
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    animation: btnPop 0.45s ease;
+}
+
+button.active {
+    display: inline-block;
+}
+
+button:hover {
+    background: #7e22ce;
+    transform: translateY(-2px);
+    box-shadow: 0 0 22px rgba(192, 132, 252, 0.75);
+}
+
+@keyframes btnPop {
+    from { opacity: 0; transform: scale(0.88); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+audio {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .bulb { width: 24px; height: 32px; }
+    .bulb-base { width: 12px; height: 9px; }
+    .cake-stage { height: 280px; }
+    .characters-behind { bottom: 68px; gap: 22px; }
+    .character canvas { width: 106px; height: 106px; }
+    .cake { transform: scale(0.88); transform-origin: bottom center; }
+    .cake-plate { width: 245px; }
+    button { font-size: 13px; padding: 11px 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="loading" id="loading"></div>
+
+<audio id="music" loop preload="auto">
+    <source src="atlasaudio-birthday-606219.mp3" type="audio/mpeg">
+</audio>
+
+<!-- BALLOONS -->
+<div class="balloons" id="b1"><h2>H</h2></div>
+<div class="balloons" id="b2"><h2>B</h2></div>
+<div class="balloons" id="b3"><h2>D</h2></div>
+<div class="balloons" id="b4"><h2>X</h2></div>
+<div class="balloons" id="b5"><h2>O</h2></div>
+<div class="balloons" id="b6"><h2>L</h2></div>
+<div class="balloons" id="b7"><h2>A</h2></div>
+
+<div class="container" id="main">
+
+    <!-- PURPLE LIGHT BULBS -->
+    <div class="lights">
+        <div class="bulb-holder"><div class="bulb-base"></div><div class="bulb"><i class="filament"></i></div></div>
+        <div class="bulb-holder"><div class="bulb-base"></div><div class="bulb"><i class="filament"></i></div></div>
+        <div class="bulb-holder"><div class="bulb-base"></div><div class="bulb"><i class="filament"></i></div></div>
+        <div class="bulb-holder"><div class="bulb-base"></div><div class="bulb"><i class="filament"></i></div></div>
+        <div class="bulb-holder"><div class="bulb-base"></div><div class="bulb"><i class="filament"></i></div></div>
+        <div class="bulb-holder"><div class="bulb-base"></div><div class="bulb"><i class="filament"></i></div></div>
+    </div>
+
+    <!-- BANNER -->
+    <div class="banner-wrap">
+        <img src="banner.png" class="bannar" id="banner"
+             alt="Birthday banner"
+             onerror="this.style.display='none'">
+        <div class="banner-text" id="bannerText">
+            Happy Birthday!
+        </div>
+    </div>
+
+    <!-- CHARACTERS STANDING BEHIND THE CAKE -->
+    <div class="cake-stage">
+        <div class="characters-behind" id="characters">
+            <div class="character">
+                <div class="name-tag">matyu</div>
+                <canvas id="player" width="48" height="48"></canvas>
+            </div>
+            <div class="character paris-char">
+                <div class="name-tag">paris</div>
+                <canvas id="target-npc" width="48" height="48"></canvas>
+            </div>
+        </div>
+
+        <div class="cake-cover" id="cake">
+            <div class="cake">
+                <div class="velas">
+                    <span><i class="fuego"></i></span>
+                    <span><i class="fuego"></i></span>
+                    <span><i class="fuego"></i></span>
+                    <span><i class="fuego"></i></span>
+                    <span><i class="fuego"></i></span>
+                    <span><i class="fuego"></i></span>
+                    <span><i class="fuego"></i></span>
+                </div>
+                <div class="cobertura"></div>
+                <div class="scallops"></div>
+                <div class="bizcocho">
+                    <div class="swirls"></div>
+                </div>
+            </div>
+            <div class="cake-plate"></div>
+        </div>
+    </div>
+
+    <!-- BIRTHDAY MESSAGE -->
+    <div class="message" id="message">
+        <p>Happy birthday!</p>
+        <p>I know this year has been rough and not everything has been great, but I’m glad that you still get to celebrate another year of your life.</p>
+        <p>I’m so proud of you and everything you’ve made it through this year, even the things you might not give yourself enough credit for.</p>
+        <p>I hope you know that you’ve come a long way, and I hope you never overlook how much you’ve grown along the way.</p>
+        <p>You deserve to have a day where you can simply enjoy yourself, appreciate how far you’ve come, and be surrounded by things and people that make you happy.</p>
+        <p>I hope you get to enjoy your birthday today and that the year ahead treats you much more kindly.</p>
+        <p>You deserve so many good things.</p>
+        <p><strong>Happy birthday once again!</strong></p>
+    </div>
+</div>
+
+<!-- BUTTONS (Appears one by one) -->
+<div class="navbar" id="navbar">
+    <div class="controls">
+        <button id="turn_on" class="active">Turn On Lights</button>
+        <button id="play">Play Music</button>
+        <button id="decorate">Let's Decorate</button>
+        <button id="fly">Fly With Balloons</button>
+        <button id="cakeButton">Most Delicious Cake Ever</button>
+        <button id="candle">Light Candle</button>
+        <button id="wish">Happy Birthday</button>
+        <button id="story">A Message For You</button>
+    </div>
+</div>
+
+<script>
+const P = {
+    PD: '#4A355A',
+    PM: '#A084DC',
+    PL: '#BFACE2',
+    PPA: '#E8DDFF',
+    PH: '#F1EAFF',
+    PKD: '#E599B2',
+    PKM: '#FFC8DD',
+    PKL: '#FFE5EC',
+    SKD: '#F7C5B8',
+    SKM: '#FFF0EA',
+    W: '#FFFFFF',
+    S: '#E2D3F5',
+    BM: '#B08968'
+};
+
+function drawPlayerSprite(canvas) {
+    const ctx = canvas.getContext('2d');
+    canvas.width = 48;
+    canvas.height = 48;
+    ctx.clearRect(0, 0, 48, 48);
+
+    function p(x, y, color) {
+        if (!color) return;
+        ctx.fillStyle = color;
+        ctx.fillRect(x, y, 1, 1);
+    }
+
+    for (let x = 12; x <= 32; x++) p(x, 3, P.S);
+    for (let x = 14; x <= 30; x++) p(x, 2, P.W);
+
+    for (let y = 14; y <= 34; y++) {
+        p(8, y, P.S);
+        p(9, y, P.W);
+        p(35, y, P.S);
+        p(36, y, P.W);
+    }
+
+    p(6, 22, P.W);
+    p(7, 23, P.W);
+    p(38, 22, P.W);
+    p(37, 23, P.W);
+
+    for (let y = 8; y <= 45; y++) {
+        for (let x = 10; x <= 34; x++) {
+            if ((x < 15 || x > 29) || y < 24)
+                p(x, y, P.PL);
+        }
+    }
+
+    for (let x = 16; x <= 28; x++) p(x, 12, P.PH);
+
+    for (let y = 10; y <= 45; y++) {
+        p(9, y, P.PD);
+        p(35, y, P.PD);
+    }
+
+    for (let y = 22; y <= 36; y++) {
+        for (let x = 15; x <= 29; x++)
+            p(x, y, P.SKM);
+    }
+
+    p(17, 28, P.PD);
+    p(18, 29, P.PD);
+    p(19, 29, P.PD);
+    p(20, 28, P.PD);
+
+    p(24, 28, P.PD);
+    p(25, 29, P.PD);
+    p(26, 29, P.PD);
+    p(27, 28, P.PD);
+
+    p(16, 31, P.PKM);
+    p(17, 31, P.PKM);
+    p(27, 31, P.PKM);
+    p(28, 31, P.PKM);
+
+    for (let y = 37; y <= 44; y++) {
+        for (let x = 14; x <= 30; x++)
+            p(x, y, P.PPA);
+    }
+
+    for (let x = 18; x <= 26; x++) p(x, 37, P.W);
+
+    for (let x = 17; x <= 20; x++) p(x, 45, P.PM);
+    for (let x = 24; x <= 27; x++) p(x, 45, P.PM);
+
+    const bx = 31;
+    const by = 34;
+
+    for (let y = 0; y <= 9; y++) {
+        for (let x = 0; x <= 8; x++)
+            p(bx + x, by + y, P.PM);
+    }
+
+    p(bx + 2, by + 4, P.PD);
+    p(bx + 6, by + 4, P.PD);
+}
+
+function drawTargetSprite(canvas) {
+    const ctx = canvas.getContext('2d');
+    canvas.width = 48;
+    canvas.height = 48;
+    ctx.clearRect(0, 0, 48, 48);
+
+    function p(x, y, color) {
+        if (!color) return;
+        ctx.fillStyle = color;
+        ctx.fillRect(x, y, 1, 1);
+    }
+
+    for (let y = 8; y <= 45; y++) {
+        for (let x = 8; x <= 36; x++) {
+            if ((x < 15 || x > 29) || y < 24)
+                p(x, y, P.BM);
+        }
+    }
+
+    for (let y = 14; y <= 18; y++) {
+        for (let x = 10; x <= 14; x++) p(x, y, P.PKM);
+        for (let x = 30; x <= 34; x++) p(x, y, P.PKM);
+    }
+
+    for (let y = 22; y <= 36; y++) {
+        for (let x = 15; x <= 29; x++)
+            p(x, y, P.SKM);
+    }
+
+    for (let x = 17; x <= 20; x++) p(x, 27, P.PD);
+
+    for (let y = 28; y <= 31; y++) {
+        for (let x = 17; x <= 20; x++)
+            p(x, y, P.PM);
+    }
+
+    p(18, 28, P.W);
+
+    for (let x = 24; x <= 27; x++) p(x, 27, P.PD);
+
+    for (let y = 28; y <= 31; y++) {
+        for (let x = 24; x <= 27; x++)
+            p(x, y, P.PM);
+    }
+
+    p(25, 28, P.W);
+    p(22, 33, P.PKD);
+    p(15, 32, P.PKM);
+    p(28, 32, P.PKM);
+
+    for (let y = 37; y <= 44; y++) {
+        for (let x = 14; x <= 30; x++)
+            p(x, y, P.PKL);
+    }
+
+    for (let x = 17; x <= 27; x++) p(x, 37, P.W);
+
+    for (let x = 17; x <= 20; x++) p(x, 45, P.PKM);
+    for (let x = 24; x <= 27; x++) p(x, 45, P.PKM);
+
+    const rx = 31;
+    const ry = 33;
+
+    for (let y = 0; y <= 10; y++) {
+        for (let x = 0; x <= 8; x++)
+            p(rx + x, ry + y, P.W);
+    }
+
+    p(rx + 2, ry + 4, P.PD);
+    p(rx + 6, ry + 4, P.PD);
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    drawPlayerSprite(document.getElementById("player"));
+    drawTargetSprite(document.getElementById("target-npc"));
+
+    const loading = document.getElementById("loading");
+    const main = document.getElementById("main");
+    const music = document.getElementById("music");
+    const navbar = document.getElementById("navbar");
+
+    const buttons = {
+        lights: document.getElementById("turn_on"),
+        play: document.getElementById("play"),
+        decorate: document.getElementById("decorate"),
+        fly: document.getElementById("fly"),
+        cake: document.getElementById("cakeButton"),
+        candle: document.getElementById("candle"),
+        wish: document.getElementById("wish"),
+        story: document.getElementById("story")
+    };
+
+    function showNext(currentBtn, nextBtn) {
+        currentBtn.classList.remove("active");
+        if (nextBtn) {
+            nextBtn.classList.add("active");
+        } else {
+            navbar.classList.add("hidden");
+        }
+    }
+
+    setTimeout(() => {
+        loading.classList.add("hidden");
+        main.classList.add("visible");
+        setTimeout(() => loading.remove(), 700);
+    }, 800);
+
+    // STEP 1: TURN ON LIGHTS
+    buttons.lights.addEventListener("click", () => {
+        document.body.classList.add("lights-on");
+        showNext(buttons.lights, buttons.play);
+    });
+
+    // STEP 2: PLAY MUSIC
+    buttons.play.addEventListener("click", async () => {
+        try {
+            await music.play();
+        } catch (error) {
+            console.warn("Could not play atlasaudio-birthday-606219.mp3; continuing.");
+        }
+        showNext(buttons.play, buttons.decorate);
+    });
+
+    // STEP 3: DECORATE
+    buttons.decorate.addEventListener("click", () => {
+        document.getElementById("banner").classList.add("show");
+        document.getElementById("bannerText").classList.add("show");
+        document.getElementById("characters").classList.add("show");
+        showNext(buttons.decorate, buttons.fly);
+    });
+
+    // STEP 4: FLY BALLOONS
+    buttons.fly.addEventListener("click", () => {
+        for (let i = 1; i <= 7; i++) {
+            const balloon = document.getElementById("b" + i);
+            balloon.style.left = (5 + (i - 1) * 13) + "%";
+            balloon.style.animationDelay = (i * 0.4) + "s";
+            balloon.classList.add("fly");
+        }
+        showNext(buttons.fly, buttons.cake);
+    });
+
+    // STEP 5: SHOW CAKE
+    buttons.cake.addEventListener("click", () => {
+        document.getElementById("cake").classList.add("show");
+        showNext(buttons.cake, buttons.candle);
+    });
+
+    // STEP 6: LIGHT CANDLES
+    buttons.candle.addEventListener("click", () => {
+        document.getElementById("cake").classList.add("candles-on");
+        showNext(buttons.candle, buttons.wish);
+    });
+
+    // STEP 7: BIRTHDAY WISH
+    buttons.wish.addEventListener("click", () => {
+        document.getElementById("bannerText").textContent = "Happy Birthday, Xola!";
+        showNext(buttons.wish, buttons.story);
+    });
+
+    // STEP 8: REVEAL STORY
+    buttons.story.addEventListener("click", () => {
+        const message = document.getElementById("message");
+        const paragraphs = message.querySelectorAll("p");
+        message.classList.add("show");
+        showNext(buttons.story, null);
+
+        let index = 0;
+        function showNextParagraph() {
+            if (index >= paragraphs.length) return;
+            paragraphs[index].classList.add("visible");
+            index++;
+            window.scrollTo({
+                top: document.body.scrollHeight,
+                behavior: "smooth"
+            });
+            setTimeout(showNextParagraph, 2800);
+        }
+        showNextParagraph();
+    });
+});
+</script>
+
+</body>
+</html>
