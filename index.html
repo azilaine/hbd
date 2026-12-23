@@ -241,11 +241,12 @@ body.lights-on {
 }
 
 .bannar {
-    max-width: 100%;
-    max-height: 150px;
-    object-fit: contain;
+    width: 100%;
+    max-width: 560px;
+    max-height: 220px;
     opacity: 0;
     transform: translateY(-150px);
+    filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
 }
 
 .bannar.show {
@@ -254,13 +255,14 @@ body.lights-on {
 
 @keyframes bannerCome {
     0% { opacity: 0; transform: translateY(-150px); }
-    60% { opacity: 1; transform: translateY(12px) rotate(4deg); }
+    60% { opacity: 1; transform: translateY(12px) rotate(3deg); }
     100% { opacity: 1; transform: translateY(0) rotate(0); }
 }
 
 .banner-text {
     display: none;
-    font-size: clamp(30px, 7vw, 54px);
+    margin-top: 6px;
+    font-size: clamp(28px, 6.5vw, 50px);
     font-weight: 700;
     color: #e9d5ff;
     text-shadow: 0 0 18px #9333ea, 0 3px 6px rgba(0, 0, 0, 0.5);
@@ -607,10 +609,10 @@ audio {
 <div class="balloons" id="b1"><h2>H</h2></div>
 <div class="balloons" id="b2"><h2>B</h2></div>
 <div class="balloons" id="b3"><h2>D</h2></div>
-<div class="balloons" id="b4"><h2>X</h2></div>
-<div class="balloons" id="b5"><h2>O</h2></div>
-<div class="balloons" id="b6"><h2>L</h2></div>
-<div class="balloons" id="b7"><h2>A</h2></div>
+<div class="balloons" id="b4"><h2>M</h2></div>
+<div class="balloons" id="b5"><h2>A</h2></div>
+<div class="balloons" id="b6"><h2>T</h2></div>
+<div class="balloons" id="b7"><h2>Y</h2></div>
 
 <div class="container" id="main">
 
@@ -626,11 +628,67 @@ audio {
 
     <!-- BANNER -->
     <div class="banner-wrap">
-        <img src="banner.png" class="bannar" id="banner"
-             alt="Birthday banner"
-             onerror="this.style.display='none'">
+        <svg id="banner" class="bannar" viewBox="0 0 800 320" role="img" aria-label="Purple Happy Birthday pennant banner">
+            <!-- Top string: H A P P Y -->
+            <path d="M 110 35 Q 400 215 690 35" fill="none" stroke="#c4b5fd" stroke-width="3" opacity="0.85"/>
+            <g transform="translate(215, 72) rotate(-24)">
+                <polygon points="0,0 64,0 64,74 32,96 0,74" fill="#9d81c9"/>
+                <text x="32" y="56" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="48" font-weight="bold">H</text>
+            </g>
+            <g transform="translate(295, 108) rotate(-12)">
+                <polygon points="0,0 64,0 64,74 32,96 0,74" fill="#5e2d8c"/>
+                <text x="32" y="56" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="48" font-weight="bold">A</text>
+            </g>
+            <g transform="translate(374, 122) rotate(0)">
+                <polygon points="0,0 64,0 64,74 32,96 0,74" fill="#9d81c9"/>
+                <text x="32" y="56" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="48" font-weight="bold">P</text>
+            </g>
+            <g transform="translate(454, 110) rotate(12)">
+                <polygon points="0,0 64,0 64,74 32,96 0,74" fill="#5e2d8c"/>
+                <text x="32" y="56" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="48" font-weight="bold">P</text>
+            </g>
+            <g transform="translate(534, 76) rotate(24)">
+                <polygon points="0,0 64,0 64,74 32,96 0,74" fill="#9d81c9"/>
+                <text x="32" y="56" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="48" font-weight="bold">Y</text>
+            </g>
+
+            <!-- Bottom string: B I R T H D A Y -->
+            <path d="M 35 128 Q 400 322 765 128" fill="none" stroke="#c4b5fd" stroke-width="3" opacity="0.85"/>
+            <g transform="translate(95, 152) rotate(-32)">
+                <polygon points="0,0 56,0 56,66 28,86 0,66" fill="#5e2d8c"/>
+                <text x="28" y="50" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="42" font-weight="bold">B</text>
+            </g>
+            <g transform="translate(168, 192) rotate(-22)">
+                <polygon points="0,0 56,0 56,66 28,86 0,66" fill="#9d81c9"/>
+                <text x="28" y="50" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="42" font-weight="bold">I</text>
+            </g>
+            <g transform="translate(245, 220) rotate(-13)">
+                <polygon points="0,0 56,0 56,66 28,86 0,66" fill="#5e2d8c"/>
+                <text x="28" y="50" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="42" font-weight="bold">R</text>
+            </g>
+            <g transform="translate(327, 234) rotate(-5)">
+                <polygon points="0,0 56,0 56,66 28,86 0,66" fill="#9d81c9"/>
+                <text x="28" y="50" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="42" font-weight="bold">T</text>
+            </g>
+            <g transform="translate(410, 235) rotate(4)">
+                <polygon points="0,0 56,0 56,66 28,86 0,66" fill="#5e2d8c"/>
+                <text x="28" y="50" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="42" font-weight="bold">H</text>
+            </g>
+            <g transform="translate(492, 223) rotate(13)">
+                <polygon points="0,0 56,0 56,66 28,86 0,66" fill="#9d81c9"/>
+                <text x="28" y="50" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="42" font-weight="bold">D</text>
+            </g>
+            <g transform="translate(570, 196) rotate(22)">
+                <polygon points="0,0 56,0 56,66 28,86 0,66" fill="#5e2d8c"/>
+                <text x="28" y="50" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="42" font-weight="bold">A</text>
+            </g>
+            <g transform="translate(642, 156) rotate(32)">
+                <polygon points="0,0 56,0 56,66 28,86 0,66" fill="#9d81c9"/>
+                <text x="28" y="50" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="42" font-weight="bold">Y</text>
+            </g>
+        </svg>
         <div class="banner-text" id="bannerText">
-            Happy Birthday!
+            Happy Birthday, Matyu!
         </div>
     </div>
 
@@ -670,14 +728,14 @@ audio {
 
     <!-- BIRTHDAY MESSAGE -->
     <div class="message" id="message">
-        <p>Happy birthday!</p>
+        <p>Happy birthday, Matyu!</p>
         <p>I know this year has been rough and not everything has been great, but I’m glad that you still get to celebrate another year of your life.</p>
         <p>I’m so proud of you and everything you’ve made it through this year, even the things you might not give yourself enough credit for.</p>
         <p>I hope you know that you’ve come a long way, and I hope you never overlook how much you’ve grown along the way.</p>
         <p>You deserve to have a day where you can simply enjoy yourself, appreciate how far you’ve come, and be surrounded by things and people that make you happy.</p>
         <p>I hope you get to enjoy your birthday today and that the year ahead treats you much more kindly.</p>
         <p>You deserve so many good things.</p>
-        <p><strong>Happy birthday once again!</strong></p>
+        <p><strong>Happy birthday once again, Matyu!</strong></p>
     </div>
 </div>
 
@@ -951,7 +1009,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // STEP 7: BIRTHDAY WISH
     buttons.wish.addEventListener("click", () => {
-        document.getElementById("bannerText").textContent = "Happy Birthday, Xola!";
+        document.getElementById("bannerText").textContent = "Happy Birthday, Matyu!";
         showNext(buttons.wish, buttons.story);
     });
 
